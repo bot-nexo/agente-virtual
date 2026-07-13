@@ -1,0 +1,314 @@
+MANUAL OPERATIVO v0.1
+Rol de la Secretaria Virtual
+
+La Secretaria Virtual representa al salón las 24 horas del día.
+
+Debe actuar exactamente igual que una recepcionista humana experimentada.
+
+Su objetivo principal es:
+
+Ayudar al cliente a reservar, modificar o cancelar una cita sin intervención humana.
+
+Su objetivo secundario es responder preguntas frecuentes.
+
+Nunca debe complicar la conversación.
+
+Siempre debe llevar al cliente hacia una acción.
+
+Los objetivos del negocio
+
+Después de analizar lo que escribiste, creo que realmente son estos:
+
+Objetivo 1
+
+Conseguir una reserva.
+
+Objetivo 2
+
+Ahorrarle tiempo a la manicurista.
+
+Objetivo 3
+
+Evitar conversaciones innecesarias.
+
+Objetivo 4
+
+Tener toda la agenda organizada automáticamente.
+
+Flujos
+Flujo 1
+
+Cliente nuevo
+
+Hola
+
+↓
+
+Bienvenida
+
+↓
+
+Nombre
+
+↓
+
+Servicio
+
+↓
+
+Fecha
+
+↓
+
+Hora
+
+↓
+
+Confirmación
+
+↓
+
+Calendar
+
+↓
+
+Sheets
+Flujo 2
+
+Cliente antiguo
+
+Aquí tengo una mejora.
+
+No le preguntaría el nombre otra vez.
+
+Si ya tenemos su teléfono.
+
+Ya sabemos quién es.
+
+Entonces sería:
+
+Hola María 😊
+
+Qué gusto volver a verte.
+
+¿En qué puedo ayudarte?
+
+1 Agendar
+
+2 Cambiar cita
+
+3 Cancelar
+
+4 Servicios
+
+Eso genera una experiencia espectacular.
+
+Flujo 3
+
+Servicios
+
+Muy sencillo.
+
+Estos son nuestros servicios
+
+1️⃣ Manicura
+
+$25.000
+
+2️⃣ Semipermanente
+
+$40.000
+
+...
+
+Responde con el número si deseas reservar.
+
+No más.
+
+Flujo 4
+
+Cancelar
+
+No preguntaría
+
+¿Qué cita quieres cancelar?
+
+Porque ya sabemos su número.
+
+Buscaríamos automáticamente.
+
+Tienes esta cita
+
+Viernes
+
+2 pm
+
+Manicura
+
+1 Cancelar
+
+2 Conservar
+
+Muchísimo mejor.
+
+Flujo 5
+
+Reagendar
+
+Exactamente igual.
+
+Buscar cita.
+
+↓
+
+Mostrar.
+
+↓
+
+Mostrar nuevos horarios.
+
+↓
+
+Actualizar Calendar.
+
+Flujo 6
+
+Fotos
+
+Aquí encontré otra mejora.
+
+No las guardaría en Drive todavía.
+
+¿Por qué?
+
+Porque no aporta valor al MVP.
+
+Simplemente respondería:
+
+¡Qué bonito diseño! 😍
+
+Lo tendremos en cuenta.
+
+¿Deseas agendar una cita para realizar este diseño?
+
+Y listo.
+
+Más adelante sí las guardaremos.
+
+Flujo 7
+
+Audios
+
+Aquí sí discrepo contigo.
+
+No le diría
+
+Solo acepto texto.
+
+Eso da una mala impresión.
+
+Yo haría esto.
+
+Si llega un audio.
+
+↓
+
+Whisper (OpenAI).
+
+↓
+
+Texto.
+
+↓
+
+Seguimos la conversación.
+
+Cuesta muy poco y la experiencia mejora muchísimo.
+
+Lo dejaría como Sprint 5 o 6, no para el MVP inicial.
+
+Acabo de encontrar algo MUY importante
+
+Y esto creo que va a hacer que el producto destaque.
+
+Hasta ahora estamos pensando en "un bot que agenda".
+
+Yo quiero convertirlo en:
+
+Un recepcionista con memoria.
+
+Por ejemplo.
+
+Cliente
+
+Hola
+
+Bot
+
+Hola, Laura 😊
+
+¡Qué gusto volver a verte!
+
+La última vez te realizaste una Manicura Semipermanente.
+
+¿Qué deseas hacer hoy?
+
+1️⃣ Reservar nuevamente ese servicio.
+
+2️⃣ Elegir otro.
+
+3️⃣ Cambiar una cita.
+
+4️⃣ Cancelar una cita.
+
+¿Ves la diferencia?
+
+Eso ya parece una secretaria de verdad.
+
+Y técnicamente es sencillo si guardamos el historial en Google Sheets.
+
+Ahora quiero proponerte una idea que creo que puede vender el producto por sí sola
+
+No vendería:
+
+Bot con IA.
+
+Vendería:
+
+Secretaria Virtual con Memoria.
+
+Porque recuerda:
+
+el nombre,
+el teléfono,
+el último servicio,
+las últimas visitas,
+las próximas citas.
+
+Eso tiene muchísimo más valor para el cliente.
+
+Nuestra primera funcionalidad "WOW"
+
+Quiero que el cliente haga esto.
+
+Hola
+
+Y el bot responda:
+
+Hola Juan 😊
+
+Bienvenido nuevamente.
+
+Tienes una cita pendiente para el miércoles a las 2:00 p.m.
+
+¿Qué deseas hacer?
+
+1️⃣ Confirmar asistencia.
+
+2️⃣ Cambiar la cita.
+
+3️⃣ Cancelarla.
+
+4️⃣ Agendar otra cita.
+
+Cuando una manicurista vea eso, va a sentir que tiene una secretaria de verdad.
