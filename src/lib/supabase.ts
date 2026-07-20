@@ -1,18 +1,22 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
-const supabaseServiceRoleKey = import.meta.env.PRIVATE_SUPABASE_SERVICE_ROLE_KEY;
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL || '';
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
+const supabaseServiceRoleKey = import.meta.env.PRIVATE_SUPABASE_SERVICE_ROLE_KEY || '';
 
-let client = null;
-let adminClient = null;
+let client: SupabaseClient | null = null;
+let adminClient: SupabaseClient | null = null;
 
-export function getSupabase() {
+export function getSupabase(): SupabaseClient {
   if (!client) {
+    if (!supabaseUrl || !supabaseAnonKey) {
+      console.warn('⚠️ Variables de Supabase públicas no encontradas en el entorno.');
+    }
     client = createClient(supabaseUrl, supabaseAnonKey, {
       auth: {
         persistSession: true,
         autoRefreshToken: true,
+        detectSessionInUrl: true,
       },
       realtime: {
         params: {
@@ -24,10 +28,10 @@ export function getSupabase() {
   return client;
 }
 
-export function getSupabaseAdmin() {
+export function getSupabaseAdmin(): SupabaseClient {
   if (!adminClient) {
     if (!supabaseServiceRoleKey) {
-      throw new Error('Falta la variable PRIVATE_SUPABASE_SERVICE_ROLE_KEY en el archivo .env');
+      throw new Error('❌ Falta la variable PRIVATE_SUPABASE_SERVICE_ROLE_KEY en el servidor.');
     }
     adminClient = createClient(supabaseUrl, supabaseServiceRoleKey, {
       auth: {
@@ -39,14 +43,15 @@ export function getSupabaseAdmin() {
   return adminClient;
 }
 
-export const supabase = new Proxy({} as ReturnType<typeof createClient>, {
-  get(_, prop) {
+// Exportación proxy para uso transparente
+export const supabase = new Proxy({} as SupabaseClient, {
+  get(_, prop: keyof SupabaseClient) {
     return getSupabase()[prop];
   },
 });
 
-export const supabaseAdmin = new Proxy({} as ReturnType<typeof createClient>, {
-  get(_, prop) {
+export const supabaseAdmin = new Proxy({} as SupabaseClient, {
+  get(_, prop: keyof SupabaseClient) {
     return getSupabaseAdmin()[prop];
   },
 });

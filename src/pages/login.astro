@@ -1,0 +1,29 @@
+---
+import LoginForm from "../components/tenant/LoginForm";
+import "../styles/global.css";
+
+const registered = Astro.url.searchParams.get("registered") === "true";
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>Iniciar Sesión - Secretaría Virtual</title>
+  </head>
+  <body class="bg-gray-50 antialiased">
+    <LoginForm client:load />
+
+    {
+      registered && (
+        <script is:inline>
+          alert(`¡Cuenta creada exitosamente! Por favor inicia sesión con tus
+          credenciales.`);
+        </script>
+      )
+    }
+  </body>
+</html>
