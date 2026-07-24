@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.vercel
+.vscode
+coverage
+build
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
